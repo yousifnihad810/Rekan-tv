@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REKAN TV</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #050505;
+  padding: 20px;
+  border-bottom: 3px solid red;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 35px;
+  font-weight: bold;
+  direction: ltr;
+}
+
+.logo span { color: red; }
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}
+
+.hero {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(120deg, #000, #350006, #080808);
+}
+
+.hero h1 {
+  font-size: 65px;
+  direction: ltr;
+}
+
+.hero h1 span { color: red; }
+
+.hero p {
+  font-size: 20px;
+  color: #ddd;
+}
+
+button {
+  background: #e60012;
+  color: white;
+  border: 1px solid red;
+  padding: 12px 20px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover { background: #99000b; }
+
+main { padding: 25px; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 15px;
+}
+
+.channel {
+  background: #191919;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.channel:hover { border-color: red; }
+
+.symbol {
+  background: #292929;
+  color: red;
+  font-size: 27px;
+  font-weight: bold;
+  border-radius: 12px;
+  padding: 25px 5px;
+  direction: ltr;
+}
+
+h2 {
+  border-right: 5px solid red;
+  padding-right: 12px;
+}
+
+#player {
+  margin-top: 30px;
+  padding: 20px;
+  background: #151515;
+  text-align: center;
+  border-radius: 12px;
+}
+
+#screen {
+  background: black;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  color: red;
+  font-size: 35px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+  border-top: 1px solid #333;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">REKAN <span>TV</span></div>
+  <nav>
+    <a href="#home">سەرەتا</a>
+    <a href="#channels">کەناڵەکان</a>
+    <a href="#player">پەخش</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>REKAN <span>TV</span></h1>
+  <p>کەناڵە کوردی، عەرەبی و نێودەوڵەتییەکان</p>
+  <button onclick="document.getElementById('channels').scrollIntoView()">
+    بینینی کەناڵەکان
+  </button>
+</section>
+
+<main>
+
+<div class="filters">
+  <button onclick="filterChannels('all')">هەموو</button>
+  <button onclick="filterChannels('kurdish')">کوردی</button>
+  <button onclick="filterChannels('arabic')">عەرەبی</button>
+  <button onclick="filterChannels('international')">نێودەوڵەتی</button>
+</div>
+
+<section id="channels">
+  <h2>کەناڵەکان</h2>
+
+  <div class="channels">
+
+    <div class="channel" data-type="kurdish">
+      <div class="symbol">K24</div>
+      <p>K24</p>
+      <button onclick="playChannel('K24')">بینین</button>
+    </div>
+
+    <div class="channel" data-type="kurdish">
+      <div class="symbol">R</div>
+      <p>Rudaw</p>
+      <button onclick="playChannel('Rudaw')">بینین</button>
+    </div>
+
+    <div class="channel" data-type="kurdish">
+      <div class="symbol">NRT</div>
+      <p>NRT</p>
+      <button onclick="playChannel('NRT')">بینین</button>
+    </div>
+
+    <div class="channel" data-type="kurdish">
+      <div class="symbol">Kurdmax</div>
+      <p>Kurdmax</p>
+      <button onclick="playChannel('Kurdmax')">بینین</button>
+    </div>
+
+    <div class="channel" data-type="arabic">
+      <div class="symbol">MBC</div>
+      <p>MBC</p>
+      <button onclick="playChannel('MBC')">بینین</button>
+    </div>
+
+    <div class="channel" data-type="international">
+      <div class="symbol">BBC</div>
+      <p>BBC</p>
+      <button onclick="playChannel('BBC')">بینین</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="player">
+  <h2>پەخشکەری REKAN TV</h2>
+  <div id="screen">REKAN TV</div>
+  <p id="message">کەناڵێک هەڵبژێرە</p>
+</section>
+
+</main>
+
+<footer>
+  © 2026 REKAN TV - هەموو مافەکان پارێزراون
+</footer>
+
+<script>
+function playChannel(name) {
+  document.getElementById("screen").innerText = name;
+  document.getElementById("message").innerText =
+    "تۆ " + name + " ـت هەڵبژارد. لینکی فەرمی پەخش پێویستە.";
+}
+
+function filterChannels(type) {
+  document.querySelectorAll(".channel").forEach(channel => {
+    channel.style.display =
+      type === "all" || channel.dataset.type === type
+      ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
